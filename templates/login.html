@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8f8f8; margin: 0; padding: 0; }
+        .container { max-width: 480px; margin: 80px auto; padding: 28px; background: #fff; border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+        h1 { margin-bottom: 24px; font-size: 30px; color: #111; }
+        .field { margin-bottom: 18px; }
+        .field label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .field input { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+        .button { width: 100%; padding: 14px 16px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 16px; cursor: pointer; }
+        .button:hover { background: #1d4ed8; }
+        .note { margin-top: 18px; font-size: 14px; color: #475569; }
+        .error { color: #b91c1c; margin-bottom: 16px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Вход</h1>
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="error">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="field">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+            <div class="field">
+                {{ form.password.label_tag }}
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+            <button type="submit" class="button">Войти</button>
+        </form>
+        <p class="note">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрируйтесь</a>.</p>
+    </div>
+</body>
+</html>

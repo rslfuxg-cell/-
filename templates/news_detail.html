@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ news.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/news_detail.css' %}" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">Новости <span>Online</span></div>
+        <nav class="news-menu">
+          <a href="{% url 'mainpage' %}" class="news-link">Главная</a>
+        </nav>
+      </header>
+      <section class="news-detail">
+        <article class="news-article">
+          {% if news.image %}
+            <img src="{{ news.image.url }}" alt="{{ news.title }}" class="news-img" />
+          {% endif %}
+          <span class="category">
+            {% for cat in news.category.all %}
+              {{ cat.category }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+          </span>
+          <h1>{{ news.title }}</h1>
+          <p class="meta">Автор: {{ news.author }} • {{ news.date_publication|date:"d.m.Y H:i" }}</p>
+          <div class="description">{{ news.description }}</div>
+        </article>
+      </section>
+      <footer>© 2026 Новости Online — актуальные сообщения для вашего дня.</footer>
+    </div>
+  </body>
+</html>

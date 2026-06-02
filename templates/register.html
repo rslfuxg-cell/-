@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8f8f8; margin: 0; padding: 0; }
+        .container { max-width: 480px; margin: 60px auto; padding: 24px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        h1 { margin-bottom: 24px; font-size: 28px; color: #333; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .field input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; }
+        .button { width: 100%; padding: 12px; border: none; border-radius: 6px; background: #007acc; color: white; font-size: 16px; cursor: pointer; }
+        .button:hover { background: #005ea6; }
+        .error { color: #b91c1c; margin-bottom: 12px; font-size: 14px; }
+        .note { margin-top: 16px; color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Регистрация</h1>
+        <form method="post" action="{% url 'register' %}">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="error">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="field">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+            <div class="field">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+            <div class="field">
+                {{ form.password1.label_tag }}
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+            </div>
+            <div class="field">
+                {{ form.password2.label_tag }}
+                {{ form.password2 }}
+                {{ form.password2.errors }}
+            </div>
+            <button class="button" type="submit">Зарегистрироваться</button>
+        </form>
+        <p class="note">Если у вас уже есть аккаунт, перейдите на страницу входа.</p>
+    </div>
+</body>
+</html>

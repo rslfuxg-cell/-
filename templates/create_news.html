@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать новость</title>
+    <link rel="stylesheet" href="{% static 'css/news.css' %}" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">Создать новость</div>
+            <nav class="news-menu">
+                <a class="auth-button" href="{% url 'mainpage' %}">На главную</a>
+            </nav>
+        </header>
+        <section class="form-page">
+            <div class="form-card">
+                <h1>Добавить новость</h1>
+                <p class="note">Автор: <strong>{{ request.user.username }}</strong></p>
+                <form method="post" enctype="multipart/form-data" action="{% url 'create_news' %}">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="error">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    <div class="field">
+                        {{ form.title.label_tag }}
+                        {{ form.title }}
+                        {{ form.title.errors }}
+                    </div>
+                    <div class="field">
+                        {{ form.image.label_tag }}
+                        {{ form.image }}
+                        {{ form.image.errors }}
+                    </div>
+                    <div class="field">
+                        {{ form.description.label_tag }}
+                        {{ form.description }}
+                        {{ form.description.errors }}
+                    </div>
+                    <div class="field">
+                        {{ form.category.label_tag }}
+                        {{ form.category }}
+                        {{ form.category.errors }}
+                    </div>
+                    <button type="submit" class="button">Создать</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

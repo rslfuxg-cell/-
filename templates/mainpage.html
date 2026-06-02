@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Новости сегодня</title>
+    <link rel="stylesheet" href="{% static 'css/news.css' %}" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <div class="brand">Новости <span>Online</span></div>
+          <div class="auth-status">
+            {% if request.user.is_authenticated %}
+              Вы вошли как <strong>{{ request.user.username }}</strong>
+            {% else %}
+              Вы не вошли в аккаунт
+            {% endif %}
+          </div>
+        </div>
+        <nav class="news-menu">
+          {% if request.user.is_authenticated %}
+            <a class="create-cta" href="{% url 'create_news' %}">Добавить новость</a>
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+              {% csrf_token %}
+              <button type="submit" class="logout-button">Выйти</button>
+            </form>
+          {% else %}
+            <a class="auth-button" href="{% url 'login' %}">Вход</a>
+            <a class="register-button" href="{% url 'register' %}">Регистрация</a>
+          {% endif %}
+        </nav>
+      </header>
+      <section class="hero">
+        <aside class="news-grid">
+          {% if news_list %}
+            {% for media in news_list %}
+              <article class="card">
+                <a href="{% url 'news_detail' media.id %}" class="card-link">
+                  {% if media.image %}
+                    <img src="{{ media.image.url }}" alt="{{ media.title }}" class="card-img" />
+                  {% endif %}
+                  <span class="category">
+                    {% for cat in media.category.all %}
+                      {{ cat.category }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                  </span>
+                  <h2>{{ media.title }}</h2>
+                  <p>{{ media.description|truncatechars:180 }}</p>
+                  <p class="meta">Автор: {{ media.author }} • {{ media.date_publication|date:"d.m.Y H:i" }}</p>
+                </a>
+              </article>
+            {% endfor %}
+          {% else %}
+            <article class="card">
+              <h2>Пока нет новостей</h2>
+              <p>Добавьте новости через админку, и они появятся на главной странице.</p>
+            </article>
+          {% endif %}
+        </aside>
+      </section>
+
+      <footer>© 2026 Новости Online — актуальные сообщения для вашего дня.</footer>
+    </div>
+  </body>
+</html>
